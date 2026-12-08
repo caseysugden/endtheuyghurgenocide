@@ -20,7 +20,12 @@
       <a class="site-logo" href="#top">
         <img src="images/logo.png" width="200" height="200" alt="End the Uyghur Genocide project logo: two red hands with yellow stars, one a handprint">
       </a>
-      <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </label>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="#mission">Mission</a></li>
           <li><a href="#progress">Progress</a></li>
@@ -250,39 +255,34 @@
 
   <!-- 6. Contact -->
   <footer id="contact" class="site-footer">
-    <div class="container">
-      <div class="contact-box">
-        <ul class="social">
-          <li>
-            <a href="https://www.instagram.com/uyghur_project/">
-              <img src="images/icon-instagram.png" width="40" height="40" loading="lazy" alt="">
-              <span>Instagram</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.youtube.com/channel/UCwvxBEbneFFQ6onYq8eXA3g">
-              <img src="images/icon-youtube.png" width="40" height="40" loading="lazy" alt="">
-              <span>YouTube</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/profile.php?id=100088599396826">
-              <img src="images/icon-facebook.png" width="40" height="40" loading="lazy" alt="">
-              <span>Facebook</span>
-            </a>
-          </li>
-        </ul>
-        <div class="contact-box__text">
-          <h2 class="contact-box__title">Contact Us!</h2>
-          <p class="contact-box__body">We are constantly looking for opportunities to collaborate with community members. Please get in touch if you feel you have something to offer this project!</p>
-          <p class="contact-box__email"><a href="mailto:uyghur.project@gmail.com">uyghur.project@gmail.com</a></p>
-        </div>
-        <div class="contact-box__bottom">
-          <p class="copyright">© 2023 by End the Uyghur Genocide.</p>
-          <p class="back-to-top"><a href="#top">Back to Top</a></p>
-        </div>
+    <div class="container contact">
+      <h2 class="contact__title">Contact Us!</h2>
+      <p class="contact__body">We are constantly looking for opportunities to collaborate with community members. Please get in touch if you feel you have something to offer this project!</p>
+      <p class="contact__email"><a href="mailto:uyghur.project@gmail.com">uyghur.project@gmail.com</a></p>
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://www.instagram.com/uyghur_project/" aria-label="Instagram"><img src="images/icon-instagram.png" width="26" height="26" loading="lazy" alt=""></a></li>
+        <li><a href="https://www.youtube.com/channel/UCwvxBEbneFFQ6onYq8eXA3g" aria-label="YouTube"><img src="images/icon-youtube.png" width="26" height="26" loading="lazy" alt=""></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100088599396826" aria-label="Facebook"><img src="images/icon-facebook.png" width="26" height="26" loading="lazy" alt=""></a></li>
+      </ul>
+    </div>
+    <div class="footer-bar">
+      <div class="container footer-bar__inner">
+        <p class="copyright">© 2023 by End the Uyghur Genocide.</p>
+        <p class="back-to-top"><a href="#top">Back to Top</a></p>
       </div>
     </div>
   </footer>
+<script>
+  /* Close the phone menu after a link is tapped, or when Escape is pressed. */
+  (function () {
+    var t = document.getElementById('nav-toggle');
+    document.getElementById('site-nav').addEventListener('click', function (e) {
+      if (e.target.closest('a')) t.checked = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && t.checked) { t.checked = false; t.focus(); }
+    });
+  })();
+</script>
 </body>
 </html>
